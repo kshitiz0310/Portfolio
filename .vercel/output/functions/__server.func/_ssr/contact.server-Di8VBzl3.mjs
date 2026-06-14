@@ -1,6 +1,22 @@
-import nodemailer from "nodemailer";
+import { n as nodemailer } from "../_libs/nodemailer.mjs";
 import process from "node:process";
-import { s as site } from "./site.config-Q1T5FV1h.js";
+import { s as site } from "./site.config-Q1T5FV1h.mjs";
+import "events";
+import "url";
+import "fs";
+import "http";
+import "https";
+import "zlib";
+import "net";
+import "dns";
+import "os";
+import "path";
+import "tls";
+import "child_process";
+import "../_libs/react.mjs";
+import "util";
+import "stream";
+import "crypto";
 function getServerConfig() {
   return {
     nodeEnv: process.env.NODE_ENV,

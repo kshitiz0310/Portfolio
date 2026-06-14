@@ -1,34 +1,44 @@
-import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { useState, useEffect, useRef, useId } from "react";
-import { s as site } from "./site.config-Q1T5FV1h.js";
-import { Github, Linkedin, Mail, GraduationCap, Calendar, MapPin, Award, Loader2, Check } from "lucide-react";
-import { T as TSS_SERVER_FUNCTION, g as getServerFnById, a as createServerFn } from "./server--Xsu7aLZ.js";
-import { z } from "zod";
-import Lenis from "lenis";
+import { j as jsxRuntimeExports, r as reactExports } from "../_libs/react.mjs";
+import { s as site } from "./site.config-Q1T5FV1h.mjs";
+import { a as createServerFn, T as TSS_SERVER_FUNCTION, g as getServerFnById } from "./server-DdVyiVsv.mjs";
+import { L as Lenis } from "../_libs/lenis.mjs";
+import "../_libs/seroval.mjs";
+import { A as AnimatePresence, m as motion, u as useMotionValue, a as useSpring } from "../_libs/framer-motion.mjs";
+import { G as Github, L as Linkedin, M as Mail, b as GraduationCap, C as Calendar, d as MapPin, A as Award, c as LoaderCircle, a as Check } from "../_libs/lucide-react.mjs";
+import { o as objectType, s as stringType } from "../_libs/zod.mjs";
 import "node:async_hooks";
-import "h3-v2";
-import "@tanstack/router-core";
-import "seroval";
-import "@tanstack/history";
-import "@tanstack/router-core/ssr/client";
-import "@tanstack/router-core/ssr/server";
-import "@tanstack/react-router";
-import "@tanstack/react-router/ssr/server";
+import "../_libs/h3-v2.mjs";
+import "../_libs/rou3.mjs";
+import "../_libs/srvx.mjs";
+import "node:stream";
+import "../_libs/tanstack__router-core.mjs";
+import "../_libs/tanstack__history.mjs";
+import "../_libs/cookie-es.mjs";
+import "../_libs/seroval-plugins.mjs";
+import "node:stream/web";
+import "../_libs/tanstack__react-router.mjs";
+import "../_libs/react-dom.mjs";
+import "util";
+import "crypto";
+import "async_hooks";
+import "stream";
+import "../_libs/isbot.mjs";
+import "../_libs/motion-dom.mjs";
+import "../_libs/motion-utils.mjs";
 function CurtainLoader() {
-  const [show, setShow] = useState(true);
-  useEffect(() => {
+  const [show, setShow] = reactExports.useState(true);
+  reactExports.useEffect(() => {
     const t = setTimeout(() => setShow(false), 2600);
     return () => clearTimeout(t);
   }, []);
-  return /* @__PURE__ */ jsx(AnimatePresence, { children: show && /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { children: show && /* @__PURE__ */ jsxRuntimeExports.jsxs(
     motion.div,
     {
       className: "fixed inset-0 z-[100] flex items-center justify-center",
       initial: { opacity: 1 },
       exit: { opacity: 1 },
       children: [
-        /* @__PURE__ */ jsxs(
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
           motion.div,
           {
             initial: { opacity: 0 },
@@ -37,7 +47,7 @@ function CurtainLoader() {
             transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
             className: "relative z-10 flex flex-col items-center gap-5",
             children: [
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "h1",
                 {
                   className: "font-display italic text-text-primary",
@@ -45,7 +55,7 @@ function CurtainLoader() {
                   children: site.firstName
                 }
               ),
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 motion.span,
                 {
                   "aria-hidden": true,
@@ -55,7 +65,7 @@ function CurtainLoader() {
                   className: "block h-px bg-primary"
                 }
               ),
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 motion.span,
                 {
                   initial: { opacity: 0 },
@@ -69,7 +79,7 @@ function CurtainLoader() {
             ]
           }
         ),
-        /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           motion.div,
           {
             initial: { x: 0 },
@@ -78,7 +88,7 @@ function CurtainLoader() {
             style: { borderRight: "1px solid rgba(201,168,76,0.08)" }
           }
         ),
-        /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           motion.div,
           {
             initial: { x: 0 },
@@ -92,13 +102,13 @@ function CurtainLoader() {
   ) });
 }
 function useCustomCursor() {
-  const [state, setState] = useState({
+  const [state, setState] = reactExports.useState({
     x: 0,
     y: 0,
     variant: "default",
     visible: false
   });
-  useEffect(() => {
+  reactExports.useEffect(() => {
     if (typeof window === "undefined") return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!fine) return;
@@ -146,7 +156,7 @@ function EditorialCursor() {
   const outerY = useMotionValue(0);
   const sx = useSpring(outerX, { stiffness: 120, damping: 20, mass: 0.4 });
   const sy = useSpring(outerY, { stiffness: 120, damping: 20, mass: 0.4 });
-  useEffect(() => {
+  reactExports.useEffect(() => {
     outerX.set(x);
     outerY.set(y);
   }, [x, y, outerX, outerY]);
@@ -154,8 +164,8 @@ function EditorialCursor() {
   const isView = variant === "view";
   const isLink = variant === "link";
   const size = isView ? 64 : isLink ? 44 : 36;
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    showOuter && /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+    showOuter && /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.div,
       {
         "aria-hidden": true,
@@ -172,7 +182,7 @@ function EditorialCursor() {
           opacity: visible ? 1 : 0,
           transition: "width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.2s ease"
         },
-        children: isView && label && /* @__PURE__ */ jsx(
+        children: isView && label && /* @__PURE__ */ jsxRuntimeExports.jsx(
           "span",
           {
             className: "font-mono text-[10px] uppercase text-primary",
@@ -182,7 +192,7 @@ function EditorialCursor() {
         )
       }
     ),
-    /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.div,
       {
         "aria-hidden": true,
@@ -202,19 +212,19 @@ function EditorialCursor() {
   ] });
 }
 function Footer() {
-  const [showTop, setShowTop] = useState(false);
-  useEffect(() => {
+  const [showTop, setShowTop] = reactExports.useState(false);
+  reactExports.useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 400);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  return /* @__PURE__ */ jsxs("footer", { className: "relative border-t", style: { borderColor: "rgba(201,168,76,0.12)" }, children: [
-    /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px] px-6 py-16 sm:px-10", children: [
-      /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 gap-10 md:grid-cols-3 md:items-start", children: [
-        /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx("div", { className: "font-display text-2xl text-primary", children: site.initials }),
-          /* @__PURE__ */ jsxs("p", { className: "mt-3 max-w-xs font-sans text-sm text-text-secondary", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { className: "relative border-t", style: { borderColor: "rgba(201,168,76,0.12)" }, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px] px-6 py-16 sm:px-10", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 gap-10 md:grid-cols-3 md:items-start", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "font-display text-2xl text-primary", children: site.initials }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 max-w-xs font-sans text-sm text-text-secondary", children: [
             site.name,
             " — ",
             site.shortTitle,
@@ -223,7 +233,7 @@ function Footer() {
             "."
           ] })
         ] }),
-        /* @__PURE__ */ jsx("ul", { className: "flex flex-wrap items-center gap-6 md:justify-center", children: site.nav.map((item) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "flex flex-wrap items-center gap-6 md:justify-center", children: site.nav.map((item) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
           "a",
           {
             href: `#${item.id}`,
@@ -232,8 +242,8 @@ function Footer() {
             children: item.label
           }
         ) }, item.id)) }),
-        /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-5 md:justify-end", children: [
-          /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-5 md:justify-end", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             "a",
             {
               "aria-label": "GitHub",
@@ -241,10 +251,10 @@ function Footer() {
               target: "_blank",
               rel: "noreferrer",
               className: "text-text-muted transition-colors duration-300 hover:text-primary",
-              children: /* @__PURE__ */ jsx(Github, { size: 18 })
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(Github, { size: 18 })
             }
           ),
-          /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             "a",
             {
               "aria-label": "LinkedIn",
@@ -252,36 +262,36 @@ function Footer() {
               target: "_blank",
               rel: "noreferrer",
               className: "text-text-muted transition-colors duration-300 hover:text-primary",
-              children: /* @__PURE__ */ jsx(Linkedin, { size: 18 })
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(Linkedin, { size: 18 })
             }
           ),
-          /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             "a",
             {
               "aria-label": "Email",
               href: `mailto:${site.email}`,
               className: "text-text-muted transition-colors duration-300 hover:text-primary",
-              children: /* @__PURE__ */ jsx(Mail, { size: 18 })
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(Mail, { size: 18 })
             }
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
         "div",
         {
           className: "mt-14 flex flex-col items-start justify-between gap-3 border-t pt-6 sm:flex-row sm:items-center",
           style: { borderColor: "rgba(255,255,255,0.05)" },
           children: [
-            /* @__PURE__ */ jsxs("span", { className: "font-mono text-[11px] text-text-muted", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "font-mono text-[11px] text-text-muted", children: [
               "© 2025 ",
               site.name
             ] }),
-            /* @__PURE__ */ jsx("span", { className: "font-mono text-[11px] text-text-muted", children: "Designed & developed with care." })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-[11px] text-text-muted", children: "Designed & developed with care." })
           ]
         }
       )
     ] }),
-    /* @__PURE__ */ jsx(AnimatePresence, { children: showTop && /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { children: showTop && /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.button,
       {
         initial: { opacity: 0, y: 8 },
@@ -294,7 +304,7 @@ function Footer() {
         children: [
           "Back to top",
           " ",
-          /* @__PURE__ */ jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5", children: "↑" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5", children: "↑" })
         ]
       },
       "back-to-top"
@@ -302,8 +312,8 @@ function Footer() {
   ] });
 }
 function useActiveSection(ids) {
-  const [active, setActive] = useState(ids[0] ?? null);
-  useEffect(() => {
+  const [active, setActive] = reactExports.useState(ids[0] ?? null);
+  reactExports.useEffect(() => {
     if (typeof window === "undefined") return;
     const observers = [];
     const visibility = {};
@@ -336,16 +346,16 @@ function useActiveSection(ids) {
   return active;
 }
 function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = reactExports.useState(false);
+  const [open, setOpen] = reactExports.useState(false);
   const active = useActiveSection(site.nav.map((n) => n.id));
-  useEffect(() => {
+  reactExports.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  useEffect(() => {
+  reactExports.useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -356,8 +366,8 @@ function Navbar() {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       "header",
       {
         className: "fixed inset-x-0 top-0 z-50 transition-all duration-500",
@@ -367,8 +377,8 @@ function Navbar() {
           WebkitBackdropFilter: scrolled ? "blur(14px)" : "none",
           borderBottom: scrolled ? "1px solid rgba(201,168,76,0.08)" : "1px solid transparent"
         },
-        children: /* @__PURE__ */ jsxs("nav", { className: "mx-auto flex max-w-[1200px] items-center justify-between px-6 py-5 sm:px-10", children: [
-          /* @__PURE__ */ jsx(
+        children: /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "mx-auto flex max-w-[1200px] items-center justify-between px-6 py-5 sm:px-10", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             "a",
             {
               href: "#top",
@@ -381,10 +391,10 @@ function Navbar() {
               children: site.initials
             }
           ),
-          /* @__PURE__ */ jsx("ul", { className: "hidden items-center gap-9 md:flex", children: site.nav.map((item) => {
+          /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "hidden items-center gap-9 md:flex", children: site.nav.map((item) => {
             const isActive = active === item.id;
-            return /* @__PURE__ */ jsxs("li", { className: "relative", children: [
-              /* @__PURE__ */ jsx(
+            return /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "relative", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "button",
                 {
                   onClick: () => handleNav(item.id),
@@ -404,7 +414,7 @@ function Navbar() {
                   children: item.label
                 }
               ),
-              isActive && /* @__PURE__ */ jsx(
+              isActive && /* @__PURE__ */ jsxRuntimeExports.jsx(
                 motion.span,
                 {
                   layoutId: "nav-dot",
@@ -414,7 +424,7 @@ function Navbar() {
               )
             ] }, item.id);
           }) }),
-          /* @__PURE__ */ jsxs(
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "button",
             {
               onClick: () => handleNav("contact"),
@@ -422,11 +432,11 @@ function Navbar() {
               style: { letterSpacing: "0.18em" },
               children: [
                 "Let's Talk",
-                /* @__PURE__ */ jsx("span", { className: "inline-block transition-transform duration-300 group-hover:translate-x-1", children: "→" })
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block transition-transform duration-300 group-hover:translate-x-1", children: "→" })
               ]
             }
           ),
-          /* @__PURE__ */ jsxs(
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "button",
             {
               type: "button",
@@ -434,7 +444,7 @@ function Navbar() {
               onClick: () => setOpen((v) => !v),
               className: "flex h-8 w-8 flex-col items-end justify-center gap-1.5 md:hidden",
               children: [
-                /* @__PURE__ */ jsx(
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
                   "span",
                   {
                     className: "block h-px bg-primary transition-all duration-300",
@@ -444,7 +454,7 @@ function Navbar() {
                     }
                   }
                 ),
-                /* @__PURE__ */ jsx(
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
                   "span",
                   {
                     className: "block h-px bg-primary transition-all duration-300",
@@ -460,7 +470,7 @@ function Navbar() {
         ] })
       }
     ),
-    /* @__PURE__ */ jsx(AnimatePresence, { children: open && /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { children: open && /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.div,
       {
         initial: { opacity: 0 },
@@ -468,13 +478,13 @@ function Navbar() {
         exit: { opacity: 0 },
         transition: { duration: 0.35 },
         className: "fixed inset-0 z-40 flex items-center justify-center bg-background md:hidden",
-        children: /* @__PURE__ */ jsx("ul", { className: "flex flex-col items-center gap-8", children: site.nav.map((item, i) => /* @__PURE__ */ jsx(
+        children: /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "flex flex-col items-center gap-8", children: site.nav.map((item, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
           motion.li,
           {
             initial: { opacity: 0, y: 16 },
             animate: { opacity: 1, y: 0 },
             transition: { duration: 0.5, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] },
-            children: /* @__PURE__ */ jsx(
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx(
               "button",
               {
                 onClick: () => handleNav(item.id),
@@ -492,10 +502,10 @@ function Navbar() {
 }
 function Hero() {
   const words = site.name.split(" ");
-  return /* @__PURE__ */ jsxs("section", { id: "top", className: "relative flex min-h-screen items-center px-6 pt-32 sm:px-10", children: [
-    /* @__PURE__ */ jsxs("div", { className: "mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-16 md:grid-cols-[55%_45%]", children: [
-      /* @__PURE__ */ jsxs("div", { children: [
-        /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { id: "top", className: "relative flex min-h-screen items-center px-6 pt-32 sm:px-10", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-16 md:grid-cols-[55%_45%]", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
           motion.div,
           {
             initial: { opacity: 0, y: 10 },
@@ -504,8 +514,8 @@ function Hero() {
             className: "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5",
             style: { borderColor: "rgba(201,168,76,0.5)", borderWidth: "0.5px" },
             children: [
-              /* @__PURE__ */ jsx("span", { className: "block h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" }),
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "span",
                 {
                   className: "font-mono text-[11px] uppercase text-primary",
@@ -516,7 +526,7 @@ function Hero() {
             ]
           }
         ),
-        /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           "h1",
           {
             className: "mt-8 font-display font-light text-text-primary",
@@ -526,7 +536,7 @@ function Hero() {
               fontWeight: 300,
               letterSpacing: "-0.02em"
             },
-            children: words.map((word, i) => /* @__PURE__ */ jsx("span", { className: "inline-block overflow-hidden pr-[0.25em] align-baseline", children: /* @__PURE__ */ jsx(
+            children: words.map((word, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block overflow-hidden pr-[0.25em] align-baseline", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
               motion.span,
               {
                 initial: { y: 30, opacity: 0 },
@@ -538,7 +548,7 @@ function Hero() {
             ) }, i))
           }
         ),
-        /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           motion.span,
           {
             "aria-hidden": true,
@@ -548,7 +558,7 @@ function Hero() {
             className: "my-6 block h-px bg-primary"
           }
         ),
-        /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           motion.p,
           {
             initial: { opacity: 0, y: 10 },
@@ -559,7 +569,7 @@ function Hero() {
             children: site.title
           }
         ),
-        /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           motion.p,
           {
             initial: { opacity: 0, y: 10 },
@@ -570,7 +580,7 @@ function Hero() {
             children: site.bio
           }
         ),
-        /* @__PURE__ */ jsxs(
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
           motion.div,
           {
             initial: { opacity: 0, y: 10 },
@@ -578,7 +588,7 @@ function Hero() {
             transition: { duration: 0.6, delay: 1.4 },
             className: "mt-9 flex flex-wrap items-center gap-8",
             children: [
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "a",
                 {
                   href: "#projects",
@@ -591,7 +601,7 @@ function Hero() {
                   children: "View Work"
                 }
               ),
-              /* @__PURE__ */ jsxs(
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 "a",
                 {
                   href: site.resumeUrl,
@@ -600,14 +610,14 @@ function Hero() {
                   style: { letterSpacing: "0.05em" },
                   children: [
                     "Download Resume",
-                    /* @__PURE__ */ jsx("span", { className: "inline-block transition-transform duration-300 group-hover:translate-x-1", children: "→" })
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block transition-transform duration-300 group-hover:translate-x-1", children: "→" })
                   ]
                 }
               )
             ]
           }
         ),
-        /* @__PURE__ */ jsxs(
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
           motion.div,
           {
             initial: { opacity: 0 },
@@ -615,7 +625,7 @@ function Hero() {
             transition: { duration: 0.6, delay: 1.6 },
             className: "mt-10 flex items-center gap-5",
             children: [
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "a",
                 {
                   "aria-label": "GitHub",
@@ -623,10 +633,10 @@ function Hero() {
                   target: "_blank",
                   rel: "noreferrer",
                   className: "text-text-muted transition-colors duration-300 hover:text-primary",
-                  children: /* @__PURE__ */ jsx(Github, { size: 18 })
+                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(Github, { size: 18 })
                 }
               ),
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "a",
                 {
                   "aria-label": "LinkedIn",
@@ -634,31 +644,31 @@ function Hero() {
                   target: "_blank",
                   rel: "noreferrer",
                   className: "text-text-muted transition-colors duration-300 hover:text-primary",
-                  children: /* @__PURE__ */ jsx(Linkedin, { size: 18 })
+                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(Linkedin, { size: 18 })
                 }
               ),
-              /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "a",
                 {
                   "aria-label": "Email",
                   href: `mailto:${site.email}`,
                   className: "text-text-muted transition-colors duration-300 hover:text-primary",
-                  children: /* @__PURE__ */ jsx(Mail, { size: 18 })
+                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(Mail, { size: 18 })
                 }
               )
             ]
           }
         )
       ] }),
-      /* @__PURE__ */ jsx(
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
         motion.div,
         {
           initial: { opacity: 0, scale: 1.02 },
           animate: { opacity: 1, scale: 1 },
           transition: { duration: 1.4, delay: 0.8, ease: [0.22, 1, 0.36, 1] },
           className: "relative hidden md:block",
-          children: /* @__PURE__ */ jsxs("div", { className: "mx-auto w-full max-w-[340px]", children: [
-            /* @__PURE__ */ jsxs(
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto w-full max-w-[340px]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
               "div",
               {
                 className: "relative overflow-hidden group",
@@ -669,7 +679,7 @@ function Hero() {
                   background: "linear-gradient(135deg, #1a1a1a 0%, #111 40%, #0a0a0a 100%)"
                 },
                 children: [
-                  /* @__PURE__ */ jsx(
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
                     "img",
                     {
                       src: site.avatarUrl,
@@ -677,7 +687,7 @@ function Hero() {
                       className: "h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     }
                   ),
-                  /* @__PURE__ */ jsx(
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
                     "div",
                     {
                       className: "pointer-events-none absolute inset-x-0 bottom-0 z-10",
@@ -690,7 +700,7 @@ function Hero() {
                 ]
               }
             ),
-            /* @__PURE__ */ jsx(
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
               "p",
               {
                 className: "mt-5 text-center font-mono text-[11px] uppercase text-text-muted",
@@ -702,16 +712,16 @@ function Hero() {
         }
       )
     ] }),
-    /* @__PURE__ */ jsxs("div", { className: "absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2", children: [
-      /* @__PURE__ */ jsx("span", { className: "block h-1 w-1 rounded-full bg-primary" }),
-      /* @__PURE__ */ jsx("span", { className: "block h-10 w-px bg-primary animate-scroll-pulse" })
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block h-1 w-1 rounded-full bg-primary" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block h-10 w-px bg-primary animate-scroll-pulse" })
     ] })
   ] });
 }
 function useCountUp(target, duration = 1800, start = false) {
-  const [value, setValue] = useState(0);
-  const startedRef = useRef(false);
-  useEffect(() => {
+  const [value, setValue] = reactExports.useState(0);
+  const startedRef = reactExports.useRef(false);
+  reactExports.useEffect(() => {
     if (!start || startedRef.current) return;
     startedRef.current = true;
     const startTime = performance.now();
@@ -729,9 +739,9 @@ function useCountUp(target, duration = 1800, start = false) {
   return value;
 }
 function useInView(threshold = 0.2, once = true) {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
+  const ref = reactExports.useRef(null);
+  const [inView, setInView] = reactExports.useState(false);
+  reactExports.useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const obs = new IntersectionObserver(
@@ -754,13 +764,13 @@ function AnimatedCounter({ target, suffix = "", duration = 1800 }) {
   const [ref, inView] = useInView(0.4);
   const isNumeric = typeof target === "number";
   const value = useCountUp(isNumeric ? target : 0, duration, inView && isNumeric);
-  return /* @__PURE__ */ jsxs("span", { ref, className: "font-display text-[52px] font-medium leading-none text-primary", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { ref, className: "font-display text-[52px] font-medium leading-none text-primary", children: [
     isNumeric ? value : target,
     suffix
   ] });
 }
 function SectionLabel({ number, text }) {
-  return /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     motion.div,
     {
       initial: { opacity: 0, y: 10 },
@@ -769,8 +779,8 @@ function SectionLabel({ number, text }) {
       transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
       className: "mb-4 flex items-center gap-3",
       children: [
-        /* @__PURE__ */ jsx("span", { "aria-hidden": true, className: "block h-px w-5 bg-primary" }),
-        /* @__PURE__ */ jsxs(
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { "aria-hidden": true, className: "block h-px w-5 bg-primary" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "span",
           {
             className: "font-mono text-[11px] uppercase text-primary",
@@ -787,9 +797,9 @@ function SectionLabel({ number, text }) {
   );
 }
 function About() {
-  return /* @__PURE__ */ jsx("section", { id: "about", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
-    /* @__PURE__ */ jsx(SectionLabel, { number: "01", text: "About" }),
-    /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "about", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(SectionLabel, { number: "01", text: "About" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.h2,
       {
         initial: { opacity: 0, y: 16 },
@@ -801,8 +811,8 @@ function About() {
         children: "Engineering solutions with code and character."
       }
     ),
-    /* @__PURE__ */ jsxs("div", { className: "mt-16 grid grid-cols-1 gap-14 md:grid-cols-[55%_45%]", children: [
-      /* @__PURE__ */ jsx("div", { className: "space-y-6", children: site.about.map((p, i) => /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-16 grid grid-cols-1 gap-14 md:grid-cols-[55%_45%]", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-6", children: site.about.map((p, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
         motion.p,
         {
           initial: { opacity: 0, y: 16 },
@@ -815,7 +825,7 @@ function About() {
         },
         i
       )) }),
-      /* @__PURE__ */ jsx("div", { className: "grid grid-cols-2 gap-4", children: site.stats.map((stat, i) => /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 gap-4", children: site.stats.map((stat, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
         motion.div,
         {
           initial: { opacity: 0, y: 20 },
@@ -833,14 +843,14 @@ function About() {
             e.currentTarget.style.boxShadow = "none";
           },
           children: [
-            /* @__PURE__ */ jsx(
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
               AnimatedCounter,
               {
                 target: typeof stat.value === "number" ? stat.value : stat.value,
                 suffix: stat.suffix
               }
             ),
-            /* @__PURE__ */ jsx("p", { className: "mt-1 font-sans text-[13px] text-text-muted", children: stat.label })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 font-sans text-[13px] text-text-muted", children: stat.label })
           ]
         },
         stat.label
@@ -849,7 +859,7 @@ function About() {
   ] }) });
 }
 function SkillTag({ label }) {
-  return /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
     "span",
     {
       className: "inline-flex items-center rounded-[2px] border bg-surface-2 px-3.5 py-1.5 font-sans text-[13px] text-text-secondary transition-colors duration-300 hover:border-primary hover:text-text-primary",
@@ -906,9 +916,9 @@ const marqueeTech = [
   "SaaS Architectures"
 ];
 function Skills() {
-  return /* @__PURE__ */ jsx("section", { id: "skills", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
-    /* @__PURE__ */ jsx(SectionLabel, { number: "02", text: "Skills" }),
-    /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "skills", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(SectionLabel, { number: "02", text: "Skills" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.h2,
       {
         initial: { opacity: 0, y: 16 },
@@ -920,8 +930,8 @@ function Skills() {
         children: "Built with the right tools."
       }
     ),
-    /* @__PURE__ */ jsx("div", { className: "mt-16 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-20", children: skillColumns.map((column, ci) => /* @__PURE__ */ jsx("div", { className: "space-y-12", children: column.map((cat) => /* @__PURE__ */ jsxs("div", { children: [
-      /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-16 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-20", children: skillColumns.map((column, ci) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-12", children: column.map((cat) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
         "div",
         {
           className: "font-mono text-[11px] uppercase text-primary",
@@ -929,15 +939,15 @@ function Skills() {
           children: cat.title
         }
       ),
-      /* @__PURE__ */ jsx("span", { "aria-hidden": true, className: "mt-2 block h-px w-10 bg-primary" }),
-      /* @__PURE__ */ jsx("div", { className: "mt-5 flex flex-wrap gap-2", children: cat.skills.map((s) => /* @__PURE__ */ jsx(SkillTag, { label: s }, s)) })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { "aria-hidden": true, className: "mt-2 block h-px w-10 bg-primary" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-5 flex flex-wrap gap-2", children: cat.skills.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsx(SkillTag, { label: s }, s)) })
     ] }, cat.title)) }, ci)) }),
-    /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       "div",
       {
         className: "mt-24 overflow-hidden border-y",
         style: { borderColor: "rgba(255,255,255,0.05)" },
-        children: /* @__PURE__ */ jsx("div", { className: "flex w-max animate-marquee whitespace-nowrap py-5", children: [...marqueeTech, ...marqueeTech].map((t, i) => /* @__PURE__ */ jsxs(
+        children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex w-max animate-marquee whitespace-nowrap py-5", children: [...marqueeTech, ...marqueeTech].map((t, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "span",
           {
             className: "mx-6 font-mono text-[12px] uppercase",
@@ -945,7 +955,7 @@ function Skills() {
             children: [
               t,
               " ",
-              /* @__PURE__ */ jsx("span", { className: "mx-3 text-text-muted", children: "—" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mx-3 text-text-muted", children: "—" })
             ]
           },
           i
@@ -1010,10 +1020,10 @@ const projects = [
 function Projects() {
   const featured = projects.find((p) => p.featured) ?? projects[0];
   const rest = projects.filter((p) => p.id !== featured.id);
-  const [hovering, setHovering] = useState(false);
-  return /* @__PURE__ */ jsx("section", { id: "projects", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
-    /* @__PURE__ */ jsx(SectionLabel, { number: "03", text: "Projects" }),
-    /* @__PURE__ */ jsx(
+  const [hovering, setHovering] = reactExports.useState(false);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "projects", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(SectionLabel, { number: "03", text: "Projects" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.h2,
       {
         initial: { opacity: 0, y: 16 },
@@ -1025,7 +1035,7 @@ function Projects() {
         children: "Selected Work."
       }
     ),
-    /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.div,
       {
         initial: { opacity: 0, y: 24 },
@@ -1035,8 +1045,8 @@ function Projects() {
         className: "mt-16 grid grid-cols-1 gap-10 rounded-[4px] border bg-surface-1 p-8 md:grid-cols-2 md:gap-12 md:p-12",
         style: { borderColor: "rgba(255,255,255,0.05)" },
         children: [
-          /* @__PURE__ */ jsxs("div", { children: [
-            /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
               "div",
               {
                 className: "font-display font-light text-primary",
@@ -1044,9 +1054,9 @@ function Projects() {
                 children: featured.number
               }
             ),
-            /* @__PURE__ */ jsx("h3", { className: "mt-6 font-sans text-2xl font-semibold text-text-primary md:text-[28px]", children: featured.name }),
-            /* @__PURE__ */ jsx("p", { className: "mt-1 font-mono text-[12px] text-text-muted", children: featured.year }),
-            /* @__PURE__ */ jsx(
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-6 font-sans text-2xl font-semibold text-text-primary md:text-[28px]", children: featured.name }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 font-mono text-[12px] text-text-muted", children: featured.year }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
               "p",
               {
                 className: "mt-5 max-w-md font-sans text-[15px] text-text-secondary",
@@ -1054,21 +1064,21 @@ function Projects() {
                 children: featured.description
               }
             ),
-            featured.bullets && /* @__PURE__ */ jsx("ul", { className: "mt-5 space-y-2.5", children: featured.bullets.map((bullet, idx) => /* @__PURE__ */ jsxs(
+            featured.bullets && /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-5 space-y-2.5", children: featured.bullets.map((bullet, idx) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
               "li",
               {
                 className: "flex gap-2.5 font-sans text-[14px] text-text-secondary",
                 style: { lineHeight: 1.6 },
                 children: [
-                  /* @__PURE__ */ jsx("span", { className: "text-primary mt-0.5", children: "→" }),
-                  /* @__PURE__ */ jsx("span", { children: bullet })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-primary mt-0.5", children: "→" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: bullet })
                 ]
               },
               idx
             )) }),
-            /* @__PURE__ */ jsx("div", { className: "mt-6 flex flex-wrap gap-2", children: featured.tech.map((t) => /* @__PURE__ */ jsx(SkillTag, { label: t }, t)) }),
-            /* @__PURE__ */ jsxs("div", { className: "mt-8 flex flex-wrap items-center gap-8", children: [
-              featured.liveUrl && featured.liveUrl !== "#" && /* @__PURE__ */ jsxs(
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 flex flex-wrap gap-2", children: featured.tech.map((t) => /* @__PURE__ */ jsxRuntimeExports.jsx(SkillTag, { label: t }, t)) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8 flex flex-wrap items-center gap-8", children: [
+              featured.liveUrl && featured.liveUrl !== "#" && /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 "a",
                 {
                   href: featured.liveUrl,
@@ -1078,11 +1088,11 @@ function Projects() {
                   style: { letterSpacing: "0.04em" },
                   children: [
                     "Live Site",
-                    /* @__PURE__ */ jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
                   ]
                 }
               ),
-              featured.githubUrl && /* @__PURE__ */ jsxs(
+              featured.githubUrl && /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 "a",
                 {
                   href: featured.githubUrl,
@@ -1092,19 +1102,19 @@ function Projects() {
                   style: { letterSpacing: "0.04em" },
                   children: [
                     "GitHub",
-                    /* @__PURE__ */ jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
                   ]
                 }
               )
             ] })
           ] }),
-          /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             "div",
             {
               className: "relative flex items-center justify-center",
               onMouseEnter: () => setHovering(true),
               onMouseLeave: () => setHovering(false),
-              children: /* @__PURE__ */ jsxs(
+              children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 motion.div,
                 {
                   animate: { rotate: hovering ? 0 : -2.5 },
@@ -1116,7 +1126,7 @@ function Projects() {
                     background: "linear-gradient(135deg, #181818 0%, #0e0e0e 50%, #060606 100%)"
                   },
                   children: [
-                    featured.image ? /* @__PURE__ */ jsx(
+                    featured.image ? /* @__PURE__ */ jsxRuntimeExports.jsx(
                       "img",
                       {
                         src: featured.image,
@@ -1126,7 +1136,7 @@ function Projects() {
                           transform: hovering ? "scale(1.05)" : "scale(1)"
                         }
                       }
-                    ) : /* @__PURE__ */ jsx("div", { className: "absolute inset-0 flex items-center justify-center", children: /* @__PURE__ */ jsx(
+                    ) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
                       "span",
                       {
                         className: "font-display italic",
@@ -1134,10 +1144,10 @@ function Projects() {
                         children: featured.number
                       }
                     ) }),
-                    /* @__PURE__ */ jsxs("div", { className: "absolute left-5 top-5 flex gap-1.5 z-10", children: [
-                      /* @__PURE__ */ jsx("span", { className: "h-2 w-2 rounded-full bg-text-muted" }),
-                      /* @__PURE__ */ jsx("span", { className: "h-2 w-2 rounded-full bg-text-muted" }),
-                      /* @__PURE__ */ jsx("span", { className: "h-2 w-2 rounded-full bg-text-muted" })
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute left-5 top-5 flex gap-1.5 z-10", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2 w-2 rounded-full bg-text-muted" }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2 w-2 rounded-full bg-text-muted" }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2 w-2 rounded-full bg-text-muted" })
                     ] })
                   ]
                 }
@@ -1147,9 +1157,9 @@ function Projects() {
         ]
       }
     ),
-    /* @__PURE__ */ jsxs("div", { className: "mt-24 border-t pt-16", style: { borderColor: "rgba(255,255,255,0.05)" }, children: [
-      /* @__PURE__ */ jsx("h3", { className: "font-display text-2xl text-text-primary mb-10", children: "Other Key Projects" }),
-      /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 gap-8 md:grid-cols-2", children: rest.map((p, i) => /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-24 border-t pt-16", style: { borderColor: "rgba(255,255,255,0.05)" }, children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-2xl text-text-primary mb-10", children: "Other Key Projects" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 gap-8 md:grid-cols-2", children: rest.map((p, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
         motion.div,
         {
           initial: { opacity: 0, y: 20 },
@@ -1159,26 +1169,26 @@ function Projects() {
           className: "rounded-[4px] border bg-card p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 hover:border-primary/20 hover:shadow-[0_12px_32px_-16px_rgba(201,168,76,0.2)]",
           style: { borderColor: "rgba(255,255,255,0.05)" },
           children: [
-            /* @__PURE__ */ jsxs("div", { children: [
-              /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between", children: [
-                /* @__PURE__ */ jsx("span", { className: "font-display text-2xl text-primary/40", children: p.number }),
-                /* @__PURE__ */ jsx("span", { className: "font-mono text-[11px] text-text-muted", children: p.year })
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-2xl text-primary/40", children: p.number }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-[11px] text-text-muted", children: p.year })
               ] }),
-              /* @__PURE__ */ jsx("h4", { className: "mt-4 font-sans text-xl font-bold text-text-primary", children: p.name }),
-              /* @__PURE__ */ jsx("p", { className: "mt-4 font-sans text-[14px] leading-relaxed text-text-secondary", children: p.description }),
-              p.bullets && /* @__PURE__ */ jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h4", { className: "mt-4 font-sans text-xl font-bold text-text-primary", children: p.name }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 font-sans text-[14px] leading-relaxed text-text-secondary", children: p.description }),
+              p.bullets && /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "ul",
                 {
                   className: "mt-5 space-y-2 border-t pt-4",
                   style: { borderColor: "rgba(255,255,255,0.03)" },
-                  children: p.bullets.map((bullet, idx) => /* @__PURE__ */ jsxs(
+                  children: p.bullets.map((bullet, idx) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
                     "li",
                     {
                       className: "flex gap-2.5 font-sans text-[13px] text-text-secondary",
                       style: { lineHeight: 1.6 },
                       children: [
-                        /* @__PURE__ */ jsx("span", { className: "text-primary mt-0.5", children: "→" }),
-                        /* @__PURE__ */ jsx("span", { className: "max-w-md", children: bullet })
+                        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-primary mt-0.5", children: "→" }),
+                        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "max-w-md", children: bullet })
                       ]
                     },
                     idx
@@ -1186,8 +1196,8 @@ function Projects() {
                 }
               )
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "mt-8", children: [
-              /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-1.5 mb-6", children: p.tech.map((t) => /* @__PURE__ */ jsx(
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap gap-1.5 mb-6", children: p.tech.map((t) => /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "span",
                 {
                   className: "rounded-full bg-surface-2 px-2.5 py-0.5 font-sans text-[11px] text-text-secondary border border-border-subtle",
@@ -1195,8 +1205,8 @@ function Projects() {
                 },
                 t
               )) }),
-              /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-6", children: [
-                p.liveUrl && p.liveUrl !== "#" && /* @__PURE__ */ jsxs(
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-6", children: [
+                p.liveUrl && p.liveUrl !== "#" && /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "a",
                   {
                     href: p.liveUrl,
@@ -1206,11 +1216,11 @@ function Projects() {
                     children: [
                       "Demo",
                       " ",
-                      /* @__PURE__ */ jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
                     ]
                   }
                 ),
-                p.githubUrl && /* @__PURE__ */ jsxs(
+                p.githubUrl && /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "a",
                   {
                     href: p.githubUrl,
@@ -1220,7 +1230,7 @@ function Projects() {
                     children: [
                       "GitHub",
                       " ",
-                      /* @__PURE__ */ jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5", children: "↗" })
                     ]
                   }
                 )
@@ -1249,10 +1259,10 @@ const experiences = [
   }
 ];
 function Experience() {
-  const [openId, setOpenId] = useState(experiences[0]?.id ?? null);
-  return /* @__PURE__ */ jsx("section", { id: "experience", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
-    /* @__PURE__ */ jsx(SectionLabel, { number: "04", text: "Experience" }),
-    /* @__PURE__ */ jsx(
+  const [openId, setOpenId] = reactExports.useState(experiences[0]?.id ?? null);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "experience", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(SectionLabel, { number: "04", text: "Experience" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.h2,
       {
         initial: { opacity: 0, y: 16 },
@@ -1264,9 +1274,9 @@ function Experience() {
         children: "Professional Training."
       }
     ),
-    /* @__PURE__ */ jsx("div", { className: "mt-16", children: experiences.map((exp, i) => {
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-16", children: experiences.map((exp, i) => {
       const expanded = openId === exp.id;
-      return /* @__PURE__ */ jsxs(
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs(
         motion.div,
         {
           initial: { opacity: 0, y: 16 },
@@ -1279,21 +1289,21 @@ function Experience() {
             backgroundColor: expanded ? "var(--surface-1)" : "transparent"
           },
           children: [
-            expanded && /* @__PURE__ */ jsx(
+            expanded && /* @__PURE__ */ jsxRuntimeExports.jsx(
               motion.span,
               {
                 layoutId: "exp-active",
                 className: "absolute left-0 top-0 h-full w-[2px] bg-primary"
               }
             ),
-            /* @__PURE__ */ jsxs(
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
               "button",
               {
                 type: "button",
                 onClick: () => setOpenId(expanded ? null : exp.id),
                 className: "group flex w-full items-center gap-6 py-7 pl-4 pr-3 text-left transition-colors duration-300 sm:pl-6",
                 children: [
-                  /* @__PURE__ */ jsx(
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
                     "span",
                     {
                       className: "hidden w-40 shrink-0 font-mono text-[12px] uppercase text-text-muted sm:block",
@@ -1301,16 +1311,16 @@ function Experience() {
                       children: exp.period
                     }
                   ),
-                  /* @__PURE__ */ jsxs("span", { className: "flex-1", children: [
-                    /* @__PURE__ */ jsxs("span", { className: "block font-sans text-[17px] text-text-primary", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex-1", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "block font-sans text-[17px] text-text-primary", children: [
                       exp.role,
                       " ",
-                      /* @__PURE__ */ jsxs("span", { className: "text-text-muted", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-text-muted", children: [
                         "— ",
                         exp.company
                       ] })
                     ] }),
-                    /* @__PURE__ */ jsx(
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
                       "span",
                       {
                         className: "mt-1 block font-mono text-[11px] uppercase text-text-muted sm:hidden",
@@ -1319,7 +1329,7 @@ function Experience() {
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ jsx(
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
                     motion.span,
                     {
                       animate: { rotate: expanded ? 45 : 0 },
@@ -1332,7 +1342,7 @@ function Experience() {
                 ]
               }
             ),
-            /* @__PURE__ */ jsx(AnimatePresence, { initial: false, children: expanded && /* @__PURE__ */ jsx(
+            /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { initial: false, children: expanded && /* @__PURE__ */ jsxRuntimeExports.jsx(
               motion.div,
               {
                 initial: { height: 0, opacity: 0 },
@@ -1340,20 +1350,20 @@ function Experience() {
                 exit: { height: 0, opacity: 0 },
                 transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
                 className: "overflow-hidden",
-                children: /* @__PURE__ */ jsxs("div", { className: "pb-8 pl-4 pr-6 sm:pl-[200px]", children: [
-                  /* @__PURE__ */ jsx("ul", { className: "space-y-3", children: exp.bullets.map((b, bi) => /* @__PURE__ */ jsxs(
+                children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pb-8 pl-4 pr-6 sm:pl-[200px]", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-3", children: exp.bullets.map((b, bi) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
                     "li",
                     {
                       className: "flex gap-3 font-sans text-[15px] text-text-secondary",
                       style: { lineHeight: 1.7 },
                       children: [
-                        /* @__PURE__ */ jsx("span", { className: "mt-1 shrink-0 text-primary", children: "→" }),
-                        /* @__PURE__ */ jsx("span", { className: "max-w-2xl", children: b })
+                        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1 shrink-0 text-primary", children: "→" }),
+                        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "max-w-2xl", children: b })
                       ]
                     },
                     bi
                   )) }),
-                  /* @__PURE__ */ jsx("div", { className: "mt-6 flex flex-wrap gap-2", children: exp.tech.map((t) => /* @__PURE__ */ jsx(SkillTag, { label: t }, t)) })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 flex flex-wrap gap-2", children: exp.tech.map((t) => /* @__PURE__ */ jsxRuntimeExports.jsx(SkillTag, { label: t }, t)) })
                 ] })
               },
               "content"
@@ -1390,9 +1400,9 @@ const educationData = [
   }
 ];
 function Education() {
-  return /* @__PURE__ */ jsx("section", { id: "education", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
-    /* @__PURE__ */ jsx(SectionLabel, { number: "05", text: "Education" }),
-    /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "education", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(SectionLabel, { number: "05", text: "Education" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.h2,
       {
         initial: { opacity: 0, y: 16 },
@@ -1404,7 +1414,7 @@ function Education() {
         children: "Academic Journey."
       }
     ),
-    /* @__PURE__ */ jsx("div", { className: "relative border-l border-border pl-6 ml-4 space-y-12 sm:pl-8 sm:ml-6", children: educationData.map((edu, i) => /* @__PURE__ */ jsxs(
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative border-l border-border pl-6 ml-4 space-y-12 sm:pl-8 sm:ml-6", children: educationData.map((edu, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.div,
       {
         initial: { opacity: 0, x: -16 },
@@ -1413,46 +1423,46 @@ function Education() {
         transition: { duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
         className: "group relative",
         children: [
-          /* @__PURE__ */ jsx("div", { className: "absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-background border border-primary transition-all duration-300 group-hover:bg-primary sm:-left-[39px]", children: /* @__PURE__ */ jsx("div", { className: "h-1.5 w-1.5 rounded-full bg-primary group-hover:bg-background" }) }),
-          /* @__PURE__ */ jsxs(
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-background border border-primary transition-all duration-300 group-hover:bg-primary sm:-left-[39px]", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-1.5 w-1.5 rounded-full bg-primary group-hover:bg-background" }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "div",
             {
               className: "rounded-[4px] border bg-card p-6 transition-all duration-500 hover:border-primary/20 hover:shadow-[0_12px_32px_-16px_rgba(201,168,76,0.2)]",
               style: { borderColor: "rgba(255,255,255,0.05)" },
               children: [
-                /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between", children: [
-                  /* @__PURE__ */ jsxs("div", { children: [
-                    /* @__PURE__ */ jsxs("h3", { className: "flex items-center gap-2.5 font-sans text-lg font-semibold text-text-primary sm:text-xl", children: [
-                      /* @__PURE__ */ jsx(GraduationCap, { size: 18, className: "text-primary" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "flex items-center gap-2.5 font-sans text-lg font-semibold text-text-primary sm:text-xl", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(GraduationCap, { size: 18, className: "text-primary" }),
                       edu.school
                     ] }),
-                    /* @__PURE__ */ jsx("p", { className: "mt-1 font-sans text-[15px] text-primary/90 font-medium", children: edu.degree })
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 font-sans text-[15px] text-primary/90 font-medium", children: edu.degree })
                   ] }),
-                  /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-4 text-text-muted font-mono text-[11px] uppercase tracking-wider", children: [
-                    /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1", children: [
-                      /* @__PURE__ */ jsx(Calendar, { size: 12, className: "text-text-muted" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-4 text-text-muted font-mono text-[11px] uppercase tracking-wider", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(Calendar, { size: 12, className: "text-text-muted" }),
                       edu.period
                     ] }),
-                    /* @__PURE__ */ jsx("span", { className: "hidden sm:inline", children: "//" }),
-                    /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1", children: [
-                      /* @__PURE__ */ jsx(MapPin, { size: 12, className: "text-text-muted" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "hidden sm:inline", children: "//" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(MapPin, { size: 12, className: "text-text-muted" }),
                       edu.location
                     ] })
                   ] })
                 ] }),
-                /* @__PURE__ */ jsx(
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
                   "ul",
                   {
                     className: "mt-5 space-y-2 border-t pt-4",
                     style: { borderColor: "rgba(255,255,255,0.03)" },
-                    children: edu.details.map((bullet, bi) => /* @__PURE__ */ jsxs(
+                    children: edu.details.map((bullet, bi) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
                       "li",
                       {
                         className: "flex gap-2.5 font-sans text-[14px] text-text-secondary",
                         style: { lineHeight: 1.6 },
                         children: [
-                          /* @__PURE__ */ jsx("span", { className: "text-primary mt-0.5", children: "→" }),
-                          /* @__PURE__ */ jsx("span", { children: bullet })
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-primary mt-0.5", children: "→" }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: bullet })
                         ]
                       },
                       bi
@@ -1492,9 +1502,9 @@ const certificationsData = [
   }
 ];
 function Certifications() {
-  return /* @__PURE__ */ jsx("section", { id: "certifications", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
-    /* @__PURE__ */ jsx(SectionLabel, { number: "06", text: "Certifications" }),
-    /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "certifications", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(SectionLabel, { number: "06", text: "Certifications" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.h2,
       {
         initial: { opacity: 0, y: 16 },
@@ -1506,7 +1516,7 @@ function Certifications() {
         children: "Credentials & Achievements."
       }
     ),
-    /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3", children: certificationsData.map((cert, i) => /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3", children: certificationsData.map((cert, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.div,
       {
         initial: { opacity: 0, y: 20 },
@@ -1515,17 +1525,17 @@ function Certifications() {
         transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
         className: "group relative flex flex-col justify-between rounded-[4px] border bg-card p-6 transition-all duration-500 hover:border-primary/20 hover:shadow-[0_12px_32px_-16px_rgba(201,168,76,0.25)]",
         style: { borderColor: "rgba(255,255,255,0.05)" },
-        children: /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between", children: [
-            /* @__PURE__ */ jsx("div", { className: "flex h-10 w-10 items-center justify-center rounded-full bg-primary/5 border border-primary/10 transition-colors duration-300 group-hover:bg-primary/10 group-hover:border-primary/20", children: /* @__PURE__ */ jsx(Award, { size: 18, className: "text-primary" }) }),
-            /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1 font-mono text-[10px] uppercase text-text-muted", children: [
-              /* @__PURE__ */ jsx(Calendar, { size: 10 }),
+        children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-10 w-10 items-center justify-center rounded-full bg-primary/5 border border-primary/10 transition-colors duration-300 group-hover:bg-primary/10 group-hover:border-primary/20", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Award, { size: 18, className: "text-primary" }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1 font-mono text-[10px] uppercase text-text-muted", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Calendar, { size: 10 }),
               cert.date
             ] })
           ] }),
-          /* @__PURE__ */ jsx("h3", { className: "mt-5 font-sans text-base font-semibold text-text-primary group-hover:text-primary transition-colors duration-300 sm:text-lg", children: cert.title }),
-          /* @__PURE__ */ jsx("p", { className: "mt-1 font-mono text-[11px] uppercase tracking-wider text-text-muted", children: cert.issuer }),
-          /* @__PURE__ */ jsx("p", { className: "mt-4 font-sans text-[13px] leading-relaxed text-text-secondary", children: cert.description })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-5 font-sans text-base font-semibold text-text-primary group-hover:text-primary transition-colors duration-300 sm:text-lg", children: cert.title }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 font-mono text-[11px] uppercase tracking-wider text-text-muted", children: cert.issuer }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 font-sans text-[13px] leading-relaxed text-text-secondary", children: cert.description })
         ] })
       },
       cert.id
@@ -1533,18 +1543,18 @@ function Certifications() {
   ] }) });
 }
 function FloatingLabel(props) {
-  const id = useId();
+  const id = reactExports.useId();
   const { label, multiline, ...rest } = props;
-  const [focused, setFocused] = useState(false);
-  const [hasValue, setHasValue] = useState(false);
+  const [focused, setFocused] = reactExports.useState(false);
+  const [hasValue, setHasValue] = reactExports.useState(false);
   const floating = focused || hasValue;
   const sharedClass = "peer block w-full border-b bg-transparent pb-2 pt-6 font-sans text-[15px] text-text-primary placeholder-transparent transition-colors duration-300 focus:outline-none";
   const borderStyle = {
     borderColor: focused ? "var(--primary)" : "var(--text-muted)",
     borderBottomWidth: "1px"
   };
-  return /* @__PURE__ */ jsxs("div", { className: "relative", children: [
-    multiline ? /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
+    multiline ? /* @__PURE__ */ jsxRuntimeExports.jsx(
       "textarea",
       {
         id,
@@ -1567,7 +1577,7 @@ function FloatingLabel(props) {
         },
         placeholder: label
       }
-    ) : /* @__PURE__ */ jsx(
+    ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
       "input",
       {
         id,
@@ -1590,7 +1600,7 @@ function FloatingLabel(props) {
         placeholder: label
       }
     ),
-    /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       "label",
       {
         htmlFor: id,
@@ -1620,15 +1630,15 @@ var createSsrRpc = (functionId) => {
 };
 const sendContactEmail = createServerFn({
   method: "POST"
-}).inputValidator(z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  subject: z.string().min(1, "Subject is required"),
-  message: z.string().min(1, "Message is required")
+}).inputValidator(objectType({
+  name: stringType().min(1, "Name is required"),
+  email: stringType().email("Invalid email address"),
+  subject: stringType().min(1, "Subject is required"),
+  message: stringType().min(1, "Message is required")
 })).handler(createSsrRpc("9c6bbcc38ff832edead4ab27296aff8211eb16e33754aa39f39fe680989058fa"));
 function Contact() {
-  const [status, setStatus] = useState("idle");
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [status, setStatus] = reactExports.useState("idle");
+  const [form, setForm] = reactExports.useState({ name: "", email: "", subject: "", message: "" });
   const onSubmit = async (e) => {
     e.preventDefault();
     if (status === "sending") return;
@@ -1652,9 +1662,9 @@ function Contact() {
     }
   };
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
-  return /* @__PURE__ */ jsx("section", { id: "contact", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
-    /* @__PURE__ */ jsx("div", { className: "text-center", children: /* @__PURE__ */ jsx(SectionLabel, { number: "07", text: "Contact" }) }),
-    /* @__PURE__ */ jsxs(
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "contact", className: "relative px-6 py-36 sm:px-10 md:py-44", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1200px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(SectionLabel, { number: "07", text: "Contact" }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.h2,
       {
         initial: { opacity: 0, y: 16 },
@@ -1665,8 +1675,8 @@ function Contact() {
         style: { fontSize: "clamp(40px, 6vw, 72px)", lineHeight: 1.1 },
         children: [
           "Let's build something",
-          /* @__PURE__ */ jsx("br", {}),
-          /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             motion.span,
             {
               initial: { opacity: 0, y: 16 },
@@ -1680,7 +1690,7 @@ function Contact() {
         ]
       }
     ),
-    /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
       motion.p,
       {
         initial: { opacity: 0, y: 10 },
@@ -1692,7 +1702,7 @@ function Contact() {
         children: site.contactSubtext
       }
     ),
-    /* @__PURE__ */ jsx("div", { className: "mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3", children: [
       { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
       {
         icon: Linkedin,
@@ -1706,7 +1716,7 @@ function Contact() {
         value: "Book a 30-min call",
         href: site.calendlyUrl
       }
-    ].map(({ icon: Icon, label, value, href }, i) => /* @__PURE__ */ jsxs(
+    ].map(({ icon: Icon, label, value, href }, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.a,
       {
         href,
@@ -1725,8 +1735,8 @@ function Contact() {
           e.currentTarget.style.borderColor = "rgba(255,255,255,0.05)";
         },
         children: [
-          /* @__PURE__ */ jsx(Icon, { size: 18, className: "text-primary" }),
-          /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { size: 18, className: "text-primary" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
             "p",
             {
               className: "mt-4 font-mono text-[11px] uppercase text-text-muted",
@@ -1734,14 +1744,14 @@ function Contact() {
               children: label
             }
           ),
-          /* @__PURE__ */ jsx("p", { className: "mt-1 font-sans text-[14px] text-text-primary", children: value })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 font-sans text-[14px] text-text-primary", children: value })
         ]
       },
       label
     )) }),
-    /* @__PURE__ */ jsxs("form", { onSubmit, className: "mx-auto mt-20 max-w-[600px]", children: [
-      /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 gap-10 sm:grid-cols-2", children: [
-        /* @__PURE__ */ jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit, className: "mx-auto mt-20 max-w-[600px]", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 gap-10 sm:grid-cols-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           FloatingLabel,
           {
             label: "Name",
@@ -1751,7 +1761,7 @@ function Contact() {
             required: true
           }
         ),
-        /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
           FloatingLabel,
           {
             label: "Email",
@@ -1763,7 +1773,7 @@ function Contact() {
           }
         )
       ] }),
-      /* @__PURE__ */ jsx("div", { className: "mt-10", children: /* @__PURE__ */ jsx(
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
         FloatingLabel,
         {
           label: "Subject",
@@ -1773,7 +1783,7 @@ function Contact() {
           required: true
         }
       ) }),
-      /* @__PURE__ */ jsx("div", { className: "mt-10", children: /* @__PURE__ */ jsx(
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
         FloatingLabel,
         {
           label: "Message",
@@ -1784,8 +1794,8 @@ function Contact() {
           required: true
         }
       ) }),
-      /* @__PURE__ */ jsxs("div", { className: "mt-12 flex flex-col items-center gap-3", children: [
-        /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-12 flex flex-col items-center gap-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "button",
           {
             type: "submit",
@@ -1793,13 +1803,13 @@ function Contact() {
             className: "inline-flex items-center gap-3 bg-primary px-10 py-3.5 font-sans text-[13px] uppercase text-background transition-all duration-300 hover:bg-primary-hover hover:shadow-[0_8px_32px_rgba(201,168,76,0.25)] disabled:opacity-70",
             style: { letterSpacing: "0.18em", borderRadius: "2px" },
             children: [
-              status === "sending" && /* @__PURE__ */ jsx(Loader2, { size: 14, className: "animate-spin" }),
-              status === "sent" && /* @__PURE__ */ jsx(Check, { size: 14 }),
+              status === "sending" && /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { size: 14, className: "animate-spin" }),
+              status === "sent" && /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { size: 14 }),
               status === "sending" ? "Sending" : status === "sent" ? "Sent" : "Send Message →"
             ]
           }
         ),
-        status === "error" && /* @__PURE__ */ jsx(
+        status === "error" && /* @__PURE__ */ jsxRuntimeExports.jsx(
           "span",
           {
             className: "font-mono text-[11px] uppercase text-red-400",
@@ -1812,7 +1822,7 @@ function Contact() {
   ] }) });
 }
 function useLenis() {
-  useEffect(() => {
+  reactExports.useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
@@ -1834,20 +1844,20 @@ function useLenis() {
 }
 function Index() {
   useLenis();
-  return /* @__PURE__ */ jsxs("main", { className: "relative bg-background", children: [
-    /* @__PURE__ */ jsx(CurtainLoader, {}),
-    /* @__PURE__ */ jsx(EditorialCursor, {}),
-    /* @__PURE__ */ jsx(Navbar, {}),
-    /* @__PURE__ */ jsx("div", { className: "grain-overlay", "aria-hidden": true }),
-    /* @__PURE__ */ jsx(Hero, {}),
-    /* @__PURE__ */ jsx(About, {}),
-    /* @__PURE__ */ jsx(Skills, {}),
-    /* @__PURE__ */ jsx(Projects, {}),
-    /* @__PURE__ */ jsx(Experience, {}),
-    /* @__PURE__ */ jsx(Education, {}),
-    /* @__PURE__ */ jsx(Certifications, {}),
-    /* @__PURE__ */ jsx(Contact, {}),
-    /* @__PURE__ */ jsx(Footer, {})
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "relative bg-background", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(CurtainLoader, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(EditorialCursor, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Navbar, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grain-overlay", "aria-hidden": true }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Hero, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(About, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Skills, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Projects, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Experience, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Education, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Certifications, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Contact, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Footer, {})
   ] });
 }
 export {

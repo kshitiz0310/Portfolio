@@ -1,22 +1,30 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { H3Event, toResponse } from "h3-v2";
-import { rootRouteId, parseRedirect, isRedirect, defaultSerovalPlugins, makeSerovalPlugin, createRawStreamRPCPlugin, invariant, isNotFound, getScriptPreloadAttrs, getStylesheetHref, resolveManifestCssLink, resolveManifestAssetLink, createSerializationAdapter, isResolvedRedirect, executeRewriteInput } from "@tanstack/router-core";
-import { toCrossJSONStream, fromJSON, toCrossJSONAsync } from "seroval";
-import { createMemoryHistory } from "@tanstack/history";
-import { mergeHeaders } from "@tanstack/router-core/ssr/client";
-import { getNormalizedURL, getOrigin, normalizeSsrResponse, attachRouterServerSsrUtils, replaceSsrResponse, stripSsrResponseBody, isSsrResponse } from "@tanstack/router-core/ssr/server";
-import "react";
-import { RouterProvider } from "@tanstack/react-router";
-import { jsx } from "react/jsx-runtime";
-import { defineHandlerCallback, renderRouterToStream } from "@tanstack/react-router/ssr/server";
+import { H as H3Event, t as toResponse } from "../_libs/h3-v2.mjs";
+import { k as defineHandlerCallback, L as resolveManifestAssetLink, M as resolveManifestCssLink, N as rootRouteId, q as getNormalizedURL, r as getOrigin, H as normalizeSsrResponse, c as attachRouterServerSsrUtils, g as createSerializationAdapter, f as createRawStreamRPCPlugin, w as invariant, z as isNotFound, A as isRedirect, C as isResolvedRedirect, K as replaceSsrResponse, G as mergeHeaders, n as executeRewriteInput, O as stripSsrResponseBody, j as defaultSerovalPlugins, F as makeSerovalPlugin, s as getScriptPreloadAttrs, u as getStylesheetHref, E as isSsrResponse, I as parseRedirect } from "../_libs/tanstack__router-core.mjs";
+import { i as iu, P as Pu, s as su } from "../_libs/seroval.mjs";
+import { c as createMemoryHistory } from "../_libs/tanstack__history.mjs";
+import { j as jsxRuntimeExports } from "../_libs/react.mjs";
+import { r as renderRouterToStream, R as RouterProvider } from "../_libs/tanstack__react-router.mjs";
+import "../_libs/rou3.mjs";
+import "../_libs/srvx.mjs";
+import "node:stream";
+import "../_libs/cookie-es.mjs";
+import "../_libs/seroval-plugins.mjs";
+import "node:stream/web";
+import "../_libs/react-dom.mjs";
+import "util";
+import "crypto";
+import "async_hooks";
+import "stream";
+import "../_libs/isbot.mjs";
 function StartServer(props) {
-  return /* @__PURE__ */ jsx(RouterProvider, { router: props.router });
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(RouterProvider, { router: props.router });
 }
 var defaultStreamHandler = defineHandlerCallback(({ request, router, responseHeaders }) => renderRouterToStream({
   request,
   router,
   responseHeaders,
-  children: /* @__PURE__ */ jsx(StartServer, { router })
+  children: /* @__PURE__ */ jsxRuntimeExports.jsx(StartServer, { router })
 }));
 var GLOBAL_EVENT_STORAGE_KEY = /* @__PURE__ */ Symbol.for("tanstack-start:event-storage");
 var globalObj$1 = globalThis;
@@ -73,7 +81,7 @@ function getResponse() {
 }
 var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 async function getStartManifest(matchedRoutes) {
-  const { tsrStartManifest } = await import("./_tanstack-start-manifest_v-DsBtWhuo.js");
+  const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-C5j4gHRp.mjs");
   const startManifest = tsrStartManifest();
   let routes = startManifest.routes;
   routes[rootRouteId];
@@ -95,7 +103,7 @@ async function getStartManifest(matchedRoutes) {
 const manifest = {
   "9c6bbcc38ff832edead4ab27296aff8211eb16e33754aa39f39fe680989058fa": {
     functionName: "sendContactEmail_createServerFn_handler",
-    importer: () => import("./contact.functions-CuMek1Al.js")
+    importer: () => import("./contact.functions-BYHGeYeg.mjs")
   }
 };
 async function getServerFnById(id, access) {
@@ -574,7 +582,7 @@ var handleServerAction = async ({ request, context, serverFnId }) => {
   if (!serovalPlugins) serovalPlugins = getDefaultSerovalPlugins();
   const contentType = request.headers.get("Content-Type");
   function parsePayload(payload) {
-    return fromJSON(payload, { plugins: serovalPlugins });
+    return Pu(payload, { plugins: serovalPlugins });
   }
   return await (async () => {
     try {
@@ -617,7 +625,7 @@ var handleServerAction = async ({ request, context, serverFnId }) => {
               throw error;
             }
           };
-          toCrossJSONStream(res2, {
+          iu(res2, {
             refs: /* @__PURE__ */ new Map(),
             plugins,
             onParse(value) {
@@ -705,7 +713,7 @@ var handleServerAction = async ({ request, context, serverFnId }) => {
             method: methodUpper
           };
           if (typeof serializedContext === "string") try {
-            const deserializedContext = fromJSON(JSON.parse(serializedContext), { plugins: serovalPlugins });
+            const deserializedContext = Pu(JSON.parse(serializedContext), { plugins: serovalPlugins });
             if (typeof deserializedContext === "object" && deserializedContext) params.context = safeObjectMerge(deserializedContext, context);
           } catch (e) {
             if (false) ;
@@ -744,7 +752,7 @@ var handleServerAction = async ({ request, context, serverFnId }) => {
       console.info();
       console.error(error);
       console.info();
-      const serializedError = JSON.stringify(await Promise.resolve(toCrossJSONAsync(error, {
+      const serializedError = JSON.stringify(await Promise.resolve(su(error, {
         refs: /* @__PURE__ */ new Map(),
         plugins: serovalPlugins
       })));
@@ -1318,7 +1326,6 @@ function getStartResponseHeaders(opts) {
   }));
 }
 var entriesPromise;
-var hasWarnedMissingCsrfMiddleware = false;
 var defaultCsrfMiddleware = createCsrfMiddleware({ filter: (ctx) => ctx.handlerType === "serverFn" });
 var getCachedBaseManifest = createCachedBaseManifestLoader(() => getStartManifest());
 var getProdBaseManifest = () => getCachedBaseManifest();
@@ -1326,9 +1333,9 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
   const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-    import("./router-DkvwOrz8.js"),
-    import("./start-CKOeq8V0.js"),
-    import("./empty-plugin-adapters-BFgPZ6_d.js")
+    import("./router-O-GK-4I9.mjs"),
+    import("./start-CRItEPYz.mjs"),
+    import("./empty-plugin-adapters-BFgPZ6_d.mjs")
   ]);
   return {
     routerEntry,
@@ -1339,31 +1346,6 @@ async function loadEntries() {
 function getEntries() {
   if (!entriesPromise) entriesPromise = loadEntries();
   return entriesPromise;
-}
-function warnMissingCsrfMiddlewareOnce() {
-  if (hasWarnedMissingCsrfMiddleware) return;
-  hasWarnedMissingCsrfMiddleware = true;
-  console.warn(`TanStack Start server functions are not protected by the CSRF middleware.
-
-Server functions are same-origin RPC endpoints and should be protected from cross-site requests.
-
-Add the CSRF middleware in src/start.ts:
-
-  const csrfMiddleware = createCsrfMiddleware({
-    filter: (ctx) => ctx.handlerType === 'serverFn',
-  })
-
-  export const startInstance = createStart(() => ({
-    requestMiddleware: [csrfMiddleware],
-  }))
-
-If you intentionally handle CSRF another way, disable this warning:
-
-  tanstackStart({
-    serverFns: {
-      disableCsrfMiddlewareWarning: true,
-    },
-  })`);
 }
 var ROUTER_BASEPATH = "/";
 var SERVER_FN_BASE = "/_serverFn/";
