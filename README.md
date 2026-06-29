@@ -133,19 +133,6 @@ npm run dev
 
 ---
 
-# 📸 Preview
-
-> Add screenshots of your homepage here.
-
-Example:
-
-```
-screenshots/home.png
-screenshots/projects.png
-```
-
----
-
 # 🎯 Future Improvements
 
 - 🌙 Dark / Light Theme
@@ -161,7 +148,7 @@ screenshots/projects.png
 
 💼 LinkedIn
 
-www.linkedin.com/in/kshitiz-tiwari0310
+https://www.linkedin.com/in/kshitiz-tiwari-47610332b/
 
 💻 GitHub
 
@@ -169,7 +156,7 @@ https://github.com/kshitiz0310
 
 🌐 Portfolio
 
-https://portfolio-black-eta-43.vercel.app/
+https://kshitiz-tiwari-portfolio.vercel.app/
 
 ---
 
