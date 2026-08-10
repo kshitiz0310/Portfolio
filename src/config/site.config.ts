@@ -14,7 +14,7 @@ export const site = {
 
   social: {
     github: "https://github.com/kshitiz0310",
-    linkedin: "https://linkedin.com/in/kshitiz-tiwari", // placeholder/typical link
+    linkedin: "https://www.linkedin.com/in/kshitiz-tiwari-47610332b",
     twitter: "https://github.com/kshitiz0310", // fallback to github
   },
 
